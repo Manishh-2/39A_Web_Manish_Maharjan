@@ -1,17 +1,25 @@
+import "dotenv/config";
 import express from "express";
 import studentsRoutes from "./src/routes/studentRoute.js";
 import { logger } from "./src/middleware/logger.js";
 import { notFound } from "./src/middleware/notFound.js";
 import { errorHandler } from "./src/middleware/errorHandler.js";
-import { ensureDatabase, testConnection } from "./src/config/db.js";
 import { initDb } from "./src/config/initDb.js";
 import cookieParser from "cookie-parser";
-import authRoutes from "./src/routes/authRoutes.js"
-
+import authRoutes from "./src/routes/authRoutes.js";
+import cors from "cors";
 import { protect } from "./src/middleware/authMiddleware.js";
 
 const app = express();
-const PORT = 8000;
+const PORT = process.env.PORT || 8000;
+
+app.use(
+  cors({
+    origin: process.env.CLIENT_URL,
+    //origin: *
+    credentials: true,
+  })
+)
 
 app.use(express.json());
 app.use(cookieParser());

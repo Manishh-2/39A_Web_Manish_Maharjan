@@ -9,13 +9,34 @@ import Register from "./pages/Register";
 //Here now we use routing properly.
 //uing Routes and Route from "react-router-dom"
 
+import { useEffect } from "react";
+import { api } from "./api/client";
+import ProtectedRoute from "./routes/ProtectedRoute";
+import Dashboard from "./pages/Dashboard";
+import GuestRoute from "./routes/GuestRoute";
+
+
+
 export default function App() {
+
+  useEffect(() => {
+    api("/health").then(console.log).catch(console.error);
+  }, []);
+
   return (
     <Routes>
       <Route element = {<Layout/>}>
         <Route path = "/" element = {<Home/>}/>
-        <Route path = "/login" element = {<Login/>}/>
-        <Route path = "/register" element = {<Register/>}/>
+
+        <Route element = {<GuestRoute />}>
+          <Route path = "/login" element = {<Login/>}/>
+          <Route path = "/register" element = {<Register/>}/>
+        </Route>
+
+        <Route element = {<ProtectedRoute />}>
+          <Route path = "/dashboard" element = {<Dashboard/>}/>
+        </Route>
+
         <Route path = "*" element = {<NotFound/>}/>
 
       </Route>
