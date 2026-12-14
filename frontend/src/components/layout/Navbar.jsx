@@ -66,6 +66,10 @@ backdrop-blur"
                 Dashboard
               </Button>
 
+              <Button as={Link} to="/students" variant="ghost">
+                Student
+              </Button>
+
               <Button variant="outline" onClick={handleLogout}>
                 Log out
               </Button>
@@ -126,6 +130,15 @@ hover:bg-slate-100"
                   >
                     Dashboard
                   </Button>
+
+                  <Button
+                    as={Link}
+                    to="/students"
+                    variant="outline"
+                    onClick={closeMenu}
+                  >
+                    students
+                  </Button> 
 
                   <Button onClick={handleLogout}>Log out</Button>
                 </>

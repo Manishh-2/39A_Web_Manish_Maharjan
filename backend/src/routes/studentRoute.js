@@ -1,5 +1,5 @@
 import {Router} from "express";
-import { getStudents, getStudentsById, createStudent, updateStudent, deleteStudents} from "../controllers/studentController.js";
+import { getStudents, getStudentsById, createStudent, updateStudent, deleteStudent} from "../controllers/studentController.js";
 
 const router = Router();
 
@@ -9,6 +9,6 @@ router.get("/:id",getStudentsById);
 router.post("/",createStudent);
 router.put("/:id", updateStudent);
 
-router.delete("/:id", deleteStudents);
+router.delete("/:id", deleteStudent);
 
 export default router;
