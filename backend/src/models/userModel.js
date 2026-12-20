@@ -20,6 +20,22 @@ export async function findByEmail(email) {
   ]);
   return result.rows[0];
 }
+export async function upsertAdmin(name, email, passwordHash) {
+  await pool.query(
+    `INSERT INTO users (name, email, password_hash, role)
+VALUES ($1, $2, $3, 'admin')
+ON CONFLICT (email) DO UPDATE SET role = 'admin', password_hash = EXCLUDED.password_hash`,
+    [name, email, passwordHash],
+  );
+}
+
+export async function findAllUsers() {
+  const result = await pool.query(
+    `SELECT ${PUBLIC_COLUMNS} FROM users ORDER BY id`,
+  );
+  return result.rows;
+}
+
 export async function findById(id) {
   const result = await pool.query(
     `SELECT ${PUBLIC_COLUMNS} FROM users WHERE id = $1`,
