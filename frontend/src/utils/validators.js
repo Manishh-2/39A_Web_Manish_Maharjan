@@ -35,12 +35,12 @@ export function validateRegister({ name, email, password, confirmPassword }) {
 export function validateStudent({name, course}){
     const errors = {};
 
-    if(!name.trim().length<2){
-        errors.name = "Name must be at least 2 characters long"
+    if (name.trim().length < 2) {
+        errors.name = "Name must be at least 2 characters long";
     }
 
-    if(course.trim().length<2){
-        errors.course = "Course must be at least characters long"
+    if (course.trim().length < 2) {
+        errors.course = "Course must be at least 2 characters long";
     }
 
     return errors;

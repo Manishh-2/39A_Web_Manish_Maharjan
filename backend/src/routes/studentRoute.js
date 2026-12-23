@@ -10,6 +10,6 @@ router.get("/:id",getStudentsById);
 router.post("/", authorize("admin"), createStudent);
 router.put("/:id", authorize("admin"), updateStudent);
 
-router.delete("/:id", deleteStudent);
+router.delete("/:id", authorize("admin"), deleteStudent);
 
 export default router;

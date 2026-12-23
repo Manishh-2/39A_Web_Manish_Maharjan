@@ -11,9 +11,12 @@ CHECK (role IN ('admin', 'teacher', 'student')),
 created_at TIMESTAMP NOT NULL DEFAULT NOW()
 )
 `);
+await pool.query(
+  "ALTER TABLE users ADD COLUMN IF NOT EXISTS avatar_path TEXT"
+);
 }
 
-const PUBLIC_COLUMNS = "id, name, email, role, created_at";
+const PUBLIC_COLUMNS = "id, name, email, role, created_at, avatar_path";
 export async function findByEmail(email) {
   const result = await pool.query("SELECT * FROM users WHERE email = $1", [
     email,
@@ -23,8 +26,8 @@ export async function findByEmail(email) {
 export async function upsertAdmin(name, email, passwordHash) {
   await pool.query(
     `INSERT INTO users (name, email, password_hash, role)
-VALUES ($1, $2, $3, 'admin')
-ON CONFLICT (email) DO UPDATE SET role = 'admin', password_hash = EXCLUDED.password_hash`,
+      VALUES ($1, $2, $3, 'admin')
+      ON CONFLICT (email) DO UPDATE SET role = 'admin', password_hash = EXCLUDED.password_hash`,
     [name, email, passwordHash],
   );
 }
@@ -49,6 +52,14 @@ export async function createUser(name, email, passwordHash) {
 VALUES ($1, $2, $3)
 RETURNING ${PUBLIC_COLUMNS}`,
     [name, email, passwordHash],
+  );
+  return result.rows[0];
+}
+
+export async function setAvatar(id, avatarPath) {
+  const result = await pool.query(
+    `UPDATE users SET avatar_path = $1 WHERE id = $2 RETURNING ${PUBLIC_COLUMNS}`,
+    [avatarPath, id],
   );
   return result.rows[0];
 }

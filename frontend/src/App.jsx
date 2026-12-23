@@ -1,19 +1,26 @@
-import Home from "./pages/Home";
+// import Home from "./pages/Home";
+import { lazy,Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 import Layout from "./components/layout/Layout";
 import NotFound from "./pages/NotFound";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
-// Here now we use routing properly.
-// Using Routes and Route from "react-router-dom"
+//Here now we use routing properly.
+//uing Routes and Route from "react-router-dom"
 import { useEffect } from "react";
 import { api } from "./api/client";
 import ProtectedRoute from "./routes/ProtectedRoute";
-import Dashboard from './pages/Dashboard';
+// import Dashboard from "./pages/Dashboard";
 import GuestRoute from "./routes/GuestRoute";
-import Students from "./pages/Students";
+// import Students from "./pages/Students";
 import RoleRoute from "./routes/RoleRoute";
-import AdminUsers from "./pages/AdminUsers"
+// import AdminUsers from "./pages/AdminUsers";
+const Profile = lazy(()=> import("./pages/Profile"))
+const Dashboard = lazy(()=>import("./pages/Dashboard"))
+const AdminUsers = lazy(()=>import("./pages/AdminUsers"))
+const Students = lazy(()=>import("./pages/Students"))
+const Home = lazy(()=>import("./pages/Home"))
+
 
 export default function App() {
   useEffect(() => {
@@ -21,24 +28,29 @@ export default function App() {
   }, []);
 
   return (
+    <Suspense fallback={<p className="p-10 text-center text-slate-600">Loading Page...</p>}>
     <Routes>
       <Route element={<Layout />}>
-        {/*yo jun path xa naam home vako yo sable herna pauxa so yesma kunai kisim ko protection */}
+        {/* Yo jun path xa naam Home vako yo sable herna pauxa so yesma kunaii kisim ko protection chahidaina */}
         <Route path="/" element={<Home />} />
-        {/*Login ra register guest haru ko lagi ho athawa possible users ko lagi, athawa yesto  */}
+        {/* Login ra register guest haru ko lagi ho athawa possible users ko lagi, athawa yesto user jasko token invalid vako xa */}
         <Route element={<GuestRoute />}>
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
         </Route>
+
         <Route element={<ProtectedRoute />}>
           <Route path="/dashboard" element={<Dashboard />} />
-          <Route path="/students" element={<Students/>}/>
+          <Route path="/students" element={<Students />} />
+          <Route path="/profile" element={<Profile />} />
           <Route element={<RoleRoute roles={["admin"]} />}>
             <Route path="/admin/users" element={<AdminUsers />} />
           </Route>
         </Route>
+
         <Route path="*" element={<NotFound />} />
       </Route>
     </Routes>
+    </Suspense>
   );
 }

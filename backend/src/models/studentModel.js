@@ -30,10 +30,10 @@ export async function findAll({ course, search } = {}) {
   if (typeof course === "string" && course.trim()) {
     values.push(course.trim().toLowerCase());
     conditions.push(`LOWER(course) = $${values.length}`);
-    if (typeof search === "string" && search.trim()) {
-      values.push(`%${search.trim().toLowerCase()}%`);
-      conditions.push(`LOWER(name) LIKE $${values.length}`);
-    }
+  }
+  if (typeof search === "string" && search.trim()) {
+    values.push(`%${search.trim().toLowerCase()}%`);
+    conditions.push(`LOWER(name) LIKE $${values.length}`);
   }
   const where = conditions.length ? `WHERE ${conditions.join(" AND ")}` : "";
   const result = await pool.query(
