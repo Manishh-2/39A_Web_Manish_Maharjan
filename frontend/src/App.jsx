@@ -20,6 +20,7 @@ const Dashboard = lazy(()=>import("./pages/Dashboard"))
 const AdminUsers = lazy(()=>import("./pages/AdminUsers"))
 const Students = lazy(()=>import("./pages/Students"))
 const Home = lazy(()=>import("./pages/Home"))
+const Courses = lazy(()=> import("./pages/Courses"))
 
 
 export default function App() {
@@ -42,6 +43,7 @@ export default function App() {
         <Route element={<ProtectedRoute />}>
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/students" element={<Students />} />
+          <Route path="/courses" element={<Courses/>} />
           <Route path="/profile" element={<Profile />} />
           <Route element={<RoleRoute roles={["admin"]} />}>
             <Route path="/admin/users" element={<AdminUsers />} />

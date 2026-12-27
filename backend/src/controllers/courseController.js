@@ -1,5 +1,5 @@
 import { AppError } from "../utils/AppError.js";
-import { validateCourse } from "../utils/validators.js";
+import { validateCourse } from "../utils/validator.js";
 import { removeUpload, uploadPath } from "../utils/files.js";
 import * as Course from "../models/courseModel.js";
 function parseId(value) {

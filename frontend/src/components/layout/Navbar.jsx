@@ -6,7 +6,7 @@ import Container from "./Container";
 
 import Button from "../ui/Button";
 
-import { useAuth } from "../../hooks/UseAuth.js";
+import { useAuth } from "../../hooks/useAuth";
 
 import Avatar from "../ui/Avatar";
 
@@ -72,12 +72,15 @@ backdrop-blur"
               <Button as={Link} to="/dashboard" variant="ghost">
                 Dashboard
               </Button>
+              <Button as={Link} to="/courses" variant="ghost">
+                Course
+              </Button>
               <Button as={Link} to="/students" variant="ghost">
                 Students
               </Button>
               {user.role === "admin" && (
-                <Button as={Link} to="/admin/users" variant="ghost">
-                  Users
+                <Button as={Link} to="/admin" variant="ghost">
+                  users
                 </Button>
               )}
               <Button variant="outline" onClick={handleLogout}>
@@ -131,11 +134,10 @@ hover:bg-slate-100"
                   {/* <p className="px-3 text-sm text-slate-600">
                     Signed in as {user.name}
                   </p> */}
-                  <Link
-                    to="/profile"
-                    onClick={closeMenu}
-                    className="flex items-center gap-3 rounded-lg px-3 py-2 hover:bg-slate-100"
-                  >
+                  <Link>
+                    to="/profile" onClick={closeMenu}
+                    className="flex items-center gap-3 rounded-lg px-3 py-2
+                    hover:bg-slate-100"
                     <Avatar user={user} size="sm" />
                     <span className="text-slate-700">{user.name}</span>
                   </Link>

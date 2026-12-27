@@ -45,3 +45,21 @@ export function validateStudent({name, course}){
 
     return errors;
 }
+
+export function validateCourse({code, title, credits}){
+  const errors = {};
+
+  if(code.trim().length<2 || code.trim().length>20){
+    errors.code = "code must be 2 to 10 characters";
+  }
+  if(title.trim().length<2){
+    errors.title = "code must be at least 2 characters";
+  }
+  const number = Number(credits);
+  if(credits === "" || !Number.isInteger(number) || number < 1 || number >6){
+    errors.credits = "credits must be a value whole number from 1 to 6";
+  }
+
+  return errors;
+
+}
