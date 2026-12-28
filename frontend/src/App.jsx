@@ -15,6 +15,9 @@ import GuestRoute from "./routes/GuestRoute";
 // import Students from "./pages/Students";
 import RoleRoute from "./routes/RoleRoute";
 // import AdminUsers from "./pages/AdminUsers";
+import ForgotPassword from "./pages/ForgotPassword";
+import ResetPassword from "./pages/ResetPassword";
+
 const Profile = lazy(()=> import("./pages/Profile"))
 const Dashboard = lazy(()=>import("./pages/Dashboard"))
 const AdminUsers = lazy(()=>import("./pages/AdminUsers"))
@@ -34,6 +37,8 @@ export default function App() {
       <Route element={<Layout />}>
         {/* Yo jun path xa naam Home vako yo sable herna pauxa so yesma kunaii kisim ko protection chahidaina */}
         <Route path="/" element={<Home />} />
+        <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/reset-password" element={<ResetPassword />} />
         {/* Login ra register guest haru ko lagi ho athawa possible users ko lagi, athawa yesto user jasko token invalid vako xa */}
         <Route element={<GuestRoute />}>
           <Route path="/login" element={<Login />} />
